@@ -1,8 +1,12 @@
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.PUBLIC_HOST || process.env.RENDER_EXTERNAL_HOSTNAME || `localhost:${port}`;
+const isRender = Boolean(process.env.RENDER_EXTERNAL_HOSTNAME || process.env.RENDER);
+
 module.exports = {
     // Public
     index: "index.html", // Where the main menu is located (in the /public folder).
-    host: "localhost:3000", // Web server domain. If the host is 'localhost:NUMBER', the NUMBER must be the port setting.
-    port: 3000, // Which port to run the web server on.
+    host, // Public host without scheme. Render provides RENDER_EXTERNAL_HOSTNAME.
+    port, // Render provides PORT. Local default is 3000.
 
     // Server
     broadcast_divisor: 1, // How often to send entity/camera updates, in ticks. 1 = every tick.
@@ -48,13 +52,13 @@ module.exports = {
 
     servers: [
         {
-            share_client_server: false,
-            host: "localhost:3001",
-            port: 3001,
+            share_client_server: isRender,
+            host: isRender ? host : "localhost:3001",
+            port: isRender ? port : 3001,
             id: "la",
 
-            region: "Local",
-            location: "Localhost",
+            region: isRender ? "Render" : "Local",
+            location: isRender ? "Render Free" : "Localhost",
             gamemode: ["ffa"],
             player_cap: 80,
 
@@ -377,3 +381,8 @@ module.exports = {
     // Development
     dev_build: false // Whether this version is unstable and should be clearly marked as such.
 };
+
+if (isRender) {
+    // Render free tier exposes one port, so run only the shared FFA server.
+    module.exports.servers = module.exports.servers.slice(0, 1);
+}

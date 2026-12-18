@@ -1,0 +1,32 @@
+previews:
+  generation: "off"
+
+services:
+  - type: web
+    name: eric-eisaman-arras
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    numInstances: 1
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    autoDeployTrigger: commit
+    healthCheckPath: /version
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: API_KEY
+        generateValue: true
+      - key: DEVELOPER
+        generateValue: true
+      - key: GAME_MOD
+        generateValue: true
+      - key: BETA_TESTER
+        generateValue: true
+      - key: YOUTUBER
+        generateValue: true
+      - key: SHINY
+        generateValue: true

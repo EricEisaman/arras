@@ -14,12 +14,12 @@ Error.stackTraceLimit = Infinity;
 
 // Load environment variables from .env using a custom dotenv loader
 const dotenv = require("./lib/dotenv.js");
-const envContent = fs.readFileSync(path.join(__dirname, "./.env")).toString();
-const environment = dotenv(envContent);
+const envPath = path.join(__dirname, "./.env");
+const environment = fs.existsSync(envPath) ? dotenv(fs.readFileSync(envPath).toString()) : {};
 
-// Set each environment variable in process.env
+// Set each environment variable in process.env without overriding the host platform.
 for (const key in environment) {
-    process.env[key] = environment[key];
+    if (!(key in process.env)) process.env[key] = environment[key];
 }
 
 // Load all necessary modules and files via the loader
@@ -160,7 +160,7 @@ server = http.createServer((req, res) => {
 
         case "/api/sendPlayer": {
             ok = false;
-            if (query.api_key !== process.env.API_KEY) {
+            if (!process.env.API_KEY || query.api_key !== process.env.API_KEY) {
                 res.writeHead(403);
                 res.end("Access Denied");
                 return;
@@ -225,11 +225,11 @@ server = http.createServer((req, res) => {
         default: {
             // For all other routes, serve static files from the public directory
             ok = false;
-            let fileToGet = path.join(publicRoot, pathname);
+            let fileToGet = pathname === "/" ? path.join(publicRoot, Config.index) : path.join(publicRoot, pathname);
             let httpCode = 200;
 
             // If the requested file doesn't exist or isn't a file, default to the index file
-            if (!fileToGet.startsWith(publicRoot) || !fs.existsSync(fileToGet) || !fs.lstatSync(fileToGet).isFile()) {
+            if (pathname !== "/" && (!fileToGet.startsWith(publicRoot) || !fs.existsSync(fileToGet) || !fs.lstatSync(fileToGet).isFile())) {
                 httpCode = 404;
                 fileToGet = path.join(publicRoot, Config.index);
             }
