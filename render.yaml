@@ -3,13 +3,13 @@ previews:
 
 services:
   - type: web
-    name: eric-eisaman-arras
+    name: arras-for-sigmas
     runtime: node
     plan: free
     region: virginia
     branch: main
     numInstances: 1
-    buildCommand: npm install --omit=dev --no-audit --no-fund
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
     startCommand: npm start
     autoDeployTrigger: commit
     healthCheckPath: /version
