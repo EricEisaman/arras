@@ -70,14 +70,45 @@ h1 {
   padding: 0 12px;
   margin: 0;
   text-align: center;
-  font: bold 40px/1.5 Ubuntu;
+  font: bold 30px/1.5 Ubuntu;
 }
 body.mobile .icon {
   width: 48px;
   height: 48px;
 }
 body.mobile h1 {
+  font-size: 24px;
+}
+.siteTitle {
+  margin: 0 0 10px;
+  text-align: center;
+}
+.siteTitle h1 {
+  padding: 0;
+  color: #9be15d;
+  font: bold 54px/1.05 Ubuntu;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 2px #111;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+body.mobile .siteTitle h1 {
   font-size: 32px;
+  -webkit-text-stroke-width: 1.5px;
+}
+.header {
+  align-items: center;
+}
+.headerLogo {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  margin: 0 24px;
+  border-radius: 50%;
+}
+body.mobile .headerLogo {
+  width: 40px;
+  height: 40px;
+  margin: 0 14px;
 }
 
 div.optionsHeader {
@@ -326,32 +357,34 @@ input.error {
   left: 0px;
   top: 0px;
   z-index: 5;
-  max-width: 1150px;
+  max-width: 780px;
   margin: 0 auto;
 }
 body.mobile #startMenuWrapper { max-width: 780px; }
 
 .mainWrapper {
-	padding: 47px 20px 0; /* Should be 75px, reduced to match base arras' measurements while keeping support for menu tabs */
+	padding: 16px 20px 0;
 }
 body.mobile .mainWrapper {
 	padding: 10px 10px 0;
 }
 
 .startMenu {
+	position: relative;
 	display: flex;
-	max-height: 390px;
+	justify-content: center;
+	max-height: 460px;
 	padding: 10px;
 	border-radius: 5px;
 	background-color: #dde6eb;
-	overflow: hidden;
+	overflow: visible;
 }
 body.mobile .startMenu { max-height: 340px; }
 
 .startMenuHolder {
 	position: relative;
 	width: 350px;
-	height: 350px;
+	height: 420px;
 	margin: 10px 12px;
 	overflow: hidden;
 }
@@ -360,14 +393,100 @@ body.mobile .startMenuHolder { height: 300px; }
 .startMenuHolder.mainHolder {
 	flex-shrink: 0;
 }
-.startMenuHolder.changelogHolder {
-	width: calc(100% - 780px);
-	display: flex;
-	flex-direction: column;
+.startMenuHolder.educationHolder {
+  flex-shrink: 0;
 }
-body.mobile .startMenuHolder.linkHolder { display: none; }
-body.mobile .startMenuHolder.changelogHolder {
-	width: calc(100% - 400px);
+body.mobile .startMenuHolder.educationHolder { display: none; }
+.educationPanel {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 24px 22px;
+  border-radius: 5px;
+  background: #f4f8fa;
+  color: #24313a;
+  box-shadow: inset 0 -4px rgba(0, 0, 0, 0.08);
+}
+.educationEyebrow {
+  margin: 0 0 5px;
+  color: #5b8c2a;
+  font: bold 10px/1.3 Ubuntu;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.educationPanel h2 {
+  margin: 0 0 7px;
+  font: bold 24px/1.1 Ubuntu;
+}
+.educationIntro {
+  margin: 0 0 14px;
+  font: 13px/1.4 Ubuntu;
+}
+.educationTopic {
+  padding: 11px 0;
+  border-top: 1px solid #cfdde5;
+}
+.educationTopic h3 {
+  margin: 0 0 3px;
+  font: bold 14px/1.2 Ubuntu;
+  text-align: left;
+}
+.educationTopic p {
+  margin: 0;
+  color: #46545e;
+  font: 13px/1.4 Ubuntu;
+}
+.sigmaAvatar {
+  position: relative;
+  display: block;
+  width: 135.88px;
+  height: 128px;
+  margin: 0 auto;
+  pointer-events: none;
+  background-image: url("/img/avatar-spin.webp");
+  background-repeat: no-repeat;
+  background-size: 618.5567% 412.3711%;
+  animation: sigmaAvatarSpin 2.4s steps(1, end) infinite;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+}
+@keyframes sigmaAvatarSpin {
+  0.0000% { background-position: 0.2982% 0.4950%; }
+  4.1667% { background-position: 20.1789% 0.4950%; }
+  8.3333% { background-position: 40.0596% 0.4950%; }
+  12.5000% { background-position: 59.9404% 0.4950%; }
+  16.6667% { background-position: 79.8211% 0.4950%; }
+  20.8333% { background-position: 99.7018% 0.4950%; }
+  25.0000% { background-position: 0.2982% 33.4983%; }
+  29.1667% { background-position: 20.1789% 33.4983%; }
+  33.3333% { background-position: 40.0596% 33.4983%; }
+  37.5000% { background-position: 59.9404% 33.4983%; }
+  41.6667% { background-position: 79.8211% 33.4983%; }
+  45.8333% { background-position: 99.7018% 33.4983%; }
+  50.0000% { background-position: 0.2982% 66.5017%; }
+  54.1667% { background-position: 20.1789% 66.5017%; }
+  58.3333% { background-position: 40.0596% 66.5017%; }
+  62.5000% { background-position: 59.9404% 66.5017%; }
+  66.6667% { background-position: 79.8211% 66.5017%; }
+  70.8333% { background-position: 99.7018% 66.5017%; }
+  75.0000% { background-position: 0.2982% 99.5050%; }
+  79.1667% { background-position: 20.1789% 99.5050%; }
+  83.3333% { background-position: 40.0596% 99.5050%; }
+  87.5000% { background-position: 59.9404% 99.5050%; }
+  91.6667% { background-position: 79.8211% 99.5050%; }
+  95.8333% { background-position: 99.7018% 99.5050%; }
+  100% { background-position: 0.2982% 0.4950%; }
+}
+@media (max-width: 900px) {
+  .sigmaAvatar {
+    width: 110.4px;
+    height: 104px;
+  }
+}
+body.mobile .sigmaAvatar {
+  width: 76.43px;
+  height: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sigmaAvatar { animation: none; }
 }
 
 .spawnAdHolder {
@@ -448,7 +567,7 @@ body.mobile .startMenuHolder.changelogHolder {
 .sliderHolder {
 	transition: all 0.5s;
 	width: 350px;
-	height: 295px;
+	height: 365px;
 	overflow: hidden;
 }
 body.mobile .sliderHolder {
@@ -576,7 +695,7 @@ body.not-mobile .mobileRow {
 	transition: all 500ms, opacity 500ms;
 }
 .slided .slider {
-	top: -280px;
+	top: -340px;
 }
 .slided2 .slider {
 	top: calc(-100% + 20px);
@@ -585,7 +704,7 @@ body.mobile .slided .slider {
 	top: -220px;
 }
 .startMenuSlidingContent {
-	height: 270px;
+	height: 340px;
 }
 body.mobile .startMenuSlidingContent {
 	height: 220px;
@@ -701,41 +820,6 @@ body.mobile .startMenuSlidingContent {
 }
 #startButton:active .playText {
 	height: 18px;
-}
-
-.bottomHolder > a {
-	display: inline-block;
-	position: relative;
-	margin: 2px;
-	height: 40px;
-	box-sizing: border-box;
-	padding: 7px 8px 9px;
-	color: white !important;
-	text-decoration: none;
-	text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
-	background: #b58efd;
-	border: 0;
-	cursor: pointer;
-	box-shadow: inset 0 -4px rgba(0, 0, 0, 0.2);
-	border-radius: 5px;
-}
-.bottomHolder > a:hover {
-	top: 2px;
-	height: 38px;
-	box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
-}
-.bottomHolder > a:active {
-	top: 4px;
-	height: 36px;
-	text-shadow: none;
-	box-shadow: inset 0 -49px rgba(0, 0, 0, 0.2);
-}
-.bottomHolder > a > .text {
-	display: inline-block;
-	height: 24px;
-	margin-left: 8px;
-	font: bold 13px/24px Ubuntu;
-	vertical-align: top;
 }
 
 .tooltip {

@@ -4,12 +4,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
-    <meta name="description" content="Level up and gain score by shooting at other players and bosses while keeping yourself alive!">
+    <meta name="description" content="ARRAS for SIGMAS: Algorithmic Reasoning for Real-world Applications in Science. Learn physics simulation, data transport protocols, and networking through interactive play.">
     <meta name="robots" content="index, follow">
     <meta property="og:image" content="/favicon/base.svg">
     <meta property="og:image:width" content="54">
     <meta property="og:image:height" content="54">
-    <title>Open Source Arras</title>
+    <title>ARRAS for SIGMAS</title>
     <link rel="stylesheet" href="./font.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="apple-touch-icon" type="image/png" sizes="60x60" href="/favicon/60x60.png">
@@ -28,7 +28,7 @@
     <link rel="icon" type="image/svg+xml" sizes="400x400" href="/favicon/base.svg">
     <link rel="manifest" href="/favicon/manifest.json">
     <meta name="theme-color" content="#8abc3f">
-    <meta name="application-name" content="OSA">
+    <meta name="application-name" content="ARRAS for SIGMAS">
     <meta name="msapplication-TileColor" content="#8abc3f">
 </head>
 
@@ -41,6 +41,9 @@
     </div>
     <div class="mainWrapper">
         <div id="startMenuWrapper">
+            <header class="siteTitle">
+                <h1>ARRAS for SIGMAS</h1>
+            </header>
             <div id="menuTabs" class="menuTabs" style="text-align: center;">
                 <noscript><span class="menuTab" style="background: #f00">
                     <a>JavaScript is not supported on your browser! Please upgrade your browser to the latest version or disable any conflicting extensions.</a>
@@ -62,34 +65,32 @@
                 </span>-->
             </div>
             <div class="startMenu">
-                <div class="startMenuHolder linkHolder">
-                    <div class="spawnAdHolder">
-                        <a id="referral-fallback" class="referral-fallback" href="https://example.com">
-                            <img src="img/ads/example_menu_ad.png" alt="Placeholder banner" width="336" height="280">
-                        </a>
-                    </div>
-                    <div class="bottomHolder">
-                        <a style="width: 40px; background: #7289da;" href="https://discord.gg/arras" title="Join the official Open Source Arras community Discord server!">
-                            <img src="img/discord.svg" alt="Discord" width="24" height="24">
-                        </a>
-                        <a style="width: 40px; background: #282038;" href="https://stt.gg/S4tqfeAK" title="Join the official Open Source Arras community Stoat server!">
-                            <img src="img/stoat.svg" alt="Stoat" width="24" height="24">
-                        </a>
-                        <a style="width: 40px; background: #f71701;" href="https://www.youtube.com/@OpenSourceArras">
-                            <img src="img/youtube.svg" alt="YouTube" width="24" height="24">
-                        </a>
-                        <a style="width: 204px; background: #00b0e0;" href="https://github.com/open-source-arras/open-source-arras">
-                            <img src="img/source.svg" alt="Source Code" width="24" height="24">
-                            <span class="text">Source Code</span>
-                        </a>
-                    </div>
+                <div class="startMenuHolder educationHolder">
+                    <section class="educationPanel" aria-label="Educational purpose">
+                        <p class="educationEyebrow">Interactive Science Laboratory</p>
+                        <h2>Learn by playing</h2>
+                        <p class="educationIntro"><strong>ARRAS</strong>: Algorithmic Reasoning for Real-world Applications in Science.</p>
+                        <div class="educationTopic">
+                            <h3>Physics Simulation</h3>
+                            <p>Explore motion, momentum, collisions, recoil, and trajectories.</p>
+                        </div>
+                        <div class="educationTopic">
+                            <h3>Data Transport Protocols</h3>
+                            <p>Examine WebSocket messages, packets, latency, and synchronization.</p>
+                        </div>
+                        <div class="educationTopic">
+                            <h3>Networking</h3>
+                            <p>Investigate client-server architecture and authoritative simulation.</p>
+                        </div>
+                    </section>
                 </div>
                 <div class="startMenuHolder mainHolder">
                     <div class="sliderHolder">
                         <div class="slider startMenuSlidingContent">
                             <div class="header">
-                                <a href="/" class="icon" tabindex="-1"><img src="/favicon/base.svg" alt="arras.io icon"></a>
-                                <h1>arras.io</h1>
+                                <img class="headerLogo" src="/favicon/base.svg" alt="" aria-hidden="true">
+                                <div class="sigmaAvatar" role="img" aria-label="Animated ARRAS for SIGMAS avatar"></div>
+                                <img class="headerLogo" src="/favicon/base.svg" alt="" aria-hidden="true">
                             </div>
                             <div>
                                 <div class="horizontalSelector" id="serverFilterRegion"></div>
@@ -790,15 +791,6 @@
                     <div class="startButtonHolder">
                         <button id="startButton" tabindex="2"><b><span class="playText">Play</span></b></button>
                     </div>
-                </div>
-                <div class="startMenuHolder changelogHolder">
-                    <div class="horizontalSelector" id="changelogTabs">
-                        <span class="active" title="Updates, events, polls, and announcements" data-type="default">Bulletin&nbsp;Board</span>
-                        <span title="All major updates" data-type="updates">Updates</span>
-                        <span title="Every balance update, major or minor" data-type="balance">Balance</span>
-                        <span title="Every single update" data-type="changelog">Changelog</span>
-                    </div>
-                    <div id="patchNotes" class="shadowScroll default" />
                 </div>
             </div>
         </div>

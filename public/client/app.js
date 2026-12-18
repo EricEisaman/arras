@@ -19,38 +19,6 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
 
 (async function (util, global, config, Canvas, color, gameDraw, socketStuff, keybinderHandler) {
     let { socketInit, resync, gui, leaderboard, minimap, moveCompensation, lag, getNow } = socketStuff;
-    // Get the changelog
-    fetch("CHANGELOG.md", { cache: "no-cache" }).then(response => response.text()).then(response => {
-        let b = [];
-        var c = [];
-        for (let d of response.split("\n"))
-            0 !== d.length &&
-            ((response = d.charAt(0)),
-            "#" === response
-            ? (b.push(c), (c = [d.slice(1).trim()]))
-            : "-" === response
-            ? c.push(d.slice(1).trim())
-            : (c[c.length - 1] += " " + d.trim()))
-        b.push(c);
-        for (c = 0; c < b.length; ) {
-            if (addChangelog(b[c], 157248e5)) {
-                c++;
-                continue;
-            }
-            b = b.slice(c);
-            let d = addChangelog([
-                "Older Changelogs",
-                '<a class="view-older-changelogs" href="javascript:;">Click here to load changelogs more than 6 months old.</a>',
-            ]);
-            [c] = d.getElementsByClassName("view-older-changelogs");
-            c.addEventListener("click", () => {
-                d.remove();
-                for (let g of b) addChangelog(g);
-            });
-            break;
-        }
-    });
-
     global.clearUpgrades = (clearNow = false) => {
         if (clearNow) gui.upgrades = [];
         else {
@@ -504,7 +472,7 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
                     document.getElementsByClassName("slider")[2].style.opacity = 1;
                     document.getElementsByClassName("slider")[0].style.opacity = 1;
                 }
-                for (let docs of [".serverSelector", ".slider", ".sliderHolder", ".startMenuHolder", ".startMenuHolder.changelogHolder", ".startMenu", ".mainWrapper", "#startMenuWrapper", "#patchNotes"]) {
+                for (let docs of [".serverSelector", ".slider", ".sliderHolder", ".startMenuHolder", ".startMenu", ".mainWrapper", "#startMenuWrapper"]) {
                     let doc;
                     if (docs.startsWith("#")) doc = document.getElementById(docs.substring(docs.length, 1));
                     if (docs.startsWith(".")) doc = document.getElementsByClassName(docs.substring(docs.length, 1))[0];
@@ -537,13 +505,6 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
                                 setHeight(doc, "calc(100% - 170px)");
                             } else setHeight(doc, "calc(100% - 180px)");
                             break;
-                        case ".startMenuHolder.changelogHolder":
-                            doc = document.getElementsByClassName("changelogHolder")[0];
-                            setHeight(doc, "calc(100% - 20px)");
-                            break;
-                        case "#patchNotes":
-                            setHeight(doc, "calc(100% - 39px)");
-                            break;
                     }
                 }
             } else {
@@ -554,7 +515,7 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
                     document.getElementById("tabAddons").style.height = menu_addonScrollHeight;
                     document.getElementById("tabAddons").style.maxHeight = "";
                 }
-                for (let docs of [".serverSelector", ".slider", ".sliderHolder", ".startMenuHolder.changelogHolder", ".startMenu", ".mainWrapper", "#startMenuWrapper", "#patchNotes"]) {
+                for (let docs of [".serverSelector", ".slider", ".sliderHolder", ".startMenu", ".mainWrapper", "#startMenuWrapper"]) {
                     let doc;
                     if (docs.startsWith("#")) doc = document.getElementById(docs.substring(docs.length, 1));
                     if (docs.startsWith(".")) doc = document.getElementsByClassName(docs.substring(docs.length, 1))[0];
@@ -580,9 +541,6 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
                         case ".serverSelector":
                             doc.style = "";
                             if (global.fixedServerSelectorHeight) doc.style.height = global.fixedServerSelectorHeight;
-                            break;
-                        case "#patchNotes":
-                            doc.style = "";
                             break;
                     }
                 }
@@ -1087,98 +1045,6 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
             author: null,
         }
     }
-    function addChangelog(b, a = null) { // From CX Client (Modified) + decoded;
-        let triggerChangelog = ( () => {
-            let a = document.getElementById("changelogTabs")
-            , b = a.firstElementChild
-            , d = document.getElementById("patchNotes")
-            , e = {};
-            for (let g = 0; g < a.children.length; g++) {
-                let k = a.children[g]
-                , l = k.dataset.type;
-                e[l] = () => {
-                    if (k !== b) {
-                        var u = b.dataset.type;
-                        b.classList.remove("active");
-                        k.classList.add("active");
-                        d.classList.remove(u);
-                        d.classList.add(l);
-                        b = k
-                    }
-                }
-                ;
-                k.addEventListener("click", e[l])
-            }
-            return e
-        }
-        )()
-        var sa = document.getElementById("patchNotes");
-        var c = b[0];
-        if (c) {
-            let s = 0;
-            c = c.match(/^([A-Za-z ]+[A-Za-z])\s*\[([0-9\-]+)\]\s*(.+)?$/) || [
-                c,
-                c,
-                null,
-            ];
-            var h = c[1] ? {
-                    "Announcement": "announcement",
-                    "Balance": "balance",
-                    "Balance Update": "balance-update",
-                    "Balance Update Details": "balance",
-                    "Event": "event",
-                    "Event Poll": "poll",
-                    "Gamemode": "event",
-                    "Gamemode Poll": "poll",
-                    "Patch": "patch",
-                    "Poll": "poll",
-                    "Update": "update",
-                } [c[1]] : null,
-                d = document.createElement("div");
-            h && d.classList.add(h);
-            var y = document.createElement("b"),
-                f = [c[1]];
-            if (c[2]) {
-                var e = +new Date(c[2] + "T00:00:00Z") + 252e5;
-                if (null != a && e + a < Date.now()) return !1;
-                f.push(new Date(e).toLocaleDateString("default", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    timeZone: "UTC"
-                }))
-            }
-            if (c[1]) s = 1;
-            c[3] && f.push(c[3]);
-            y.innerHTML = f.join(" - ");
-            d.appendChild(y);
-            let g = document.createElement("ul");
-            let l;
-            for (let n of b.slice(s)) l = document.createElement("li"), l.innerHTML = n, g.appendChild(l);
-            l = g.getElementsByTagName("a");
-            for (a = 0; a < l.length; a++) {
-                let u = l[a];
-                if (!u.href) continue;
-                let p = u.href.lastIndexOf("#");
-                -1 !== p && (p = u.href.slice(p + 1),
-                "options-menu" === p ? h[a].addEventListener("click", r => {
-                    r.preventDefault();
-                    tc()
-                }
-                ) : triggerChangelog[p] && h[a].addEventListener("click", r => {
-                    r.preventDefault();
-                    triggerChangelog[p]()
-                }
-                ))
-            }
-            d.appendChild(g)
-            a && d.appendChild(document.createElement("hr"));
-            sa.appendChild(d)
-
-            return d;
-        } else return true
-    }
-
     function loadSettings() {
         config.graphical.fancyAnimations = document.getElementById("optFancy").checked;
         config.graphical.interpolation = document.getElementById("optInterpolation").checked;
